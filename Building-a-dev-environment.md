@@ -8,6 +8,8 @@ To build a development environment, open a terminal in the root of the project, 
 ### Tips for efficient development
 Julia is a compiled language, which means on one hand it will run fast, but on the other hand it means that the code needs to be compiled. Compilation can take a lot of time and if you are not familiar with julia, it can make the whole development process very tedious. After a bit of trial and error -and frustration and despair, here are a couple tips to speedup your development process and environment:
 
+* You don't need to re-instantiate every time you activate your env. Only instantiate when you change package versions or julia version. 
+
 * Use Revise. Revise allows incremental compilation. This means that it will compile your source code along with your dependencies the first time you instantiate your environment, but afterwards, it will locate the parts of your code that have changed and will only recompile them. This leads to a big reduction in the development time. However, this means that Revise must be loaded before doing anything else. This is because it starts tracking changes from the moment it is loaded in the dev environment. To ensure that Revise is loaded FIRST THING, you can include it in your startup.jl file, which is a file that is being run every time you create a julia environment. Here is how you do it:
 
 First, make sure you have installed the Revise.jl package:
