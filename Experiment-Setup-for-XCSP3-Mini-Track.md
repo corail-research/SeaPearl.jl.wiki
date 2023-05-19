@@ -10,11 +10,12 @@ unzip instancesXCSP22.zip
 rm -rf instancesXCSP22.zip
 rm -rf instancesXCSP22/COP
 rm -rf instancesXCSP22/CSP
+cd instancesXCSP22
 cd MiniCOP
 for lzma_file in *.lzma; do xz --decompress "$lzma_file"; done
 cd ../MiniCSP
 for lzma_file in *.lzma; do xz --decompress "$lzma_file"; done
-cd ..
+cd ../../
 ```
 ## Setting up the env
 
