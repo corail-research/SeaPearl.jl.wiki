@@ -45,5 +45,28 @@ cd SeaPearl.jl
 # Activate the project and add the packages
 julia --eval 'using Pkg; Pkg.activate("."); Pkg.instantiate(); Pkg.precompile()'
 ```
-4. At this point, the setup should be complete. You can now evaluate the solver on the instances.
+4. At this point, the setup should be complete. You can now evaluate the solver on the instances. You should be able to iterate over the XCSP3 instances using this bash script:
+```
+#!/bin/bash
+
+# Directory containing the XML files
+directory="InstancesXCSP22"
+
+# Find all XML files recursively in the directory
+xml_files=$(find "$directory" -type f -name "*.xml")
+
+# Iterate over each XML file
+for xml_file in $xml_files; do
+    # Process the XML file with Julia
+    echo "Processing $xml_file"
+    
+    # Run the Julia file and handle any errors
+    julia my_script.jl "$xml_file"
+    exit_code=$?
+    
+    if [ $exit_code -ne 0 ]; then
+        echo "Julia script encountered an error for $xml_file (Exit code: $exit_code)"
+    fi
+done
+```
 
