@@ -50,7 +50,7 @@ julia --eval 'using Pkg; Pkg.activate("."); Pkg.instantiate(); Pkg.precompile()'
 #!/bin/bash
 
 # Directory containing the XML files
-directory="InstancesXCSP22"
+directory="instancesXCSP22"
 
 # Find all XML files recursively in the directory
 xml_files=$(find "$directory" -type f -name "*.xml")
