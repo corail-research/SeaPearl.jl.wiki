@@ -25,7 +25,7 @@ cd ../../
 
 ```
 #!/bin/bash
-git pull https://github.com/corail-research/SeaPearl.jl.git
+git clone https://github.com/corail-research/SeaPearl.jl.git
 
 # Check if Julia is already installed
 if ! command -v julia &> /dev/null
