@@ -50,7 +50,7 @@ julia --eval 'using Pkg; Pkg.activate("."); Pkg.instantiate(); Pkg.precompile()'
 #!/bin/bash
 
 # Directory containing the XML files
-directory="instancesXCSP22"
+directory="../instancesXCSP22"
 
 # Find all XML files recursively in the directory
 xml_files=$(find "$directory" -type f -name "*.xml")
@@ -61,18 +61,15 @@ declare -A prefix_count
 for xml_file in $xml_files; do
     # Extract the prefix from the file name
     prefix=$(basename "$xml_file" | awk -F "-" '{print $1}')
-    
+
     # Check if the prefix count exceeds three
     if [[ ${prefix_count[$prefix]} -lt 3 ]]; then
         # Process the XML file (replace with your desired command)
         echo "Processing $xml_file"
 
-        # Add your command to process the XML file here
-        # Process the XML file with Julia
-        echo "Processing $xml_file"
     
         # Run the Julia file and handle any errors
-        julia my_script.jl "$xml_file"
+        julia --project src/argparse_setting.jl -b "$xml_file" -t 1800
         exit_code=$?
     
         if [ $exit_code -ne 0 ]; then
@@ -83,5 +80,6 @@ for xml_file in $xml_files; do
         prefix_count[$prefix]=$(( ${prefix_count[$prefix]} + 1 ))
     fi    
 done
+
 ```
 
