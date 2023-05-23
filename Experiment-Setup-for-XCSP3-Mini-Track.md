@@ -20,14 +20,14 @@ cd ../../
 ## Setting up the env
 
 1. Connect to the host
-2. Load the julia module: `module load julia` - On the CIRRELT machines, this should load julia 1.7.2
-3. Git pull SeaPearl and complete the setup with the following bash script:
+2. Git pull SeaPearl and complete the setup with the following bash script:
 
 ```
 #!/bin/bash
 git clone https://github.com/corail-research/SeaPearl.jl.git
 
 # Check if Julia is already installed
+module load julia
 if ! command -v julia &> /dev/null
 then
     echo "Julia could not be found. Installing..."
