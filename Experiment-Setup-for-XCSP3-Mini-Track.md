@@ -69,7 +69,7 @@ for xml_file in $xml_files; do
 
     
         # Run the Julia file and handle any errors
-        julia --project src/argparse_setting.jl -b "$xml_file" -t 1800
+        julia --project src/argparse_setting.jl -b "$xml_file" -t 1800 |& tee -a test_output.txt
         exit_code=$?
     
         if [ $exit_code -ne 0 ]; then
