@@ -21,7 +21,7 @@ cd ../../
 
 1. Connect to the host
 2. Git pull SeaPearl and complete the setup with the following bash script:
-
+For Julia 1.8
 ```
 #!/bin/bash
 git clone https://github.com/corail-research/SeaPearl.jl.git
@@ -31,11 +31,11 @@ module load julia
 if ! command -v julia &> /dev/null
 then
     echo "Julia could not be found. Installing..."
-    wget https://julialang-s3.julialang.org/bin/linux/x64/1.7/julia-1.7.0-linux-x86_64.tar.gz
-    tar -xvzf julia-1.7.0-linux-x86_64.tar.gz
-    sudo mv julia-1.7.0 /opt/
-    sudo ln -s /opt/julia-1.7.0/bin/julia /usr/local/bin/julia
-    echo "Julia 1.7.0 has been installed"
+    wget https://julialang-s3.julialang.org/bin/linux/x64/1.8/julia-1.8.0-linux-x86_64.tar.gz
+    tar -xvzf julia-1.8.0-linux-x86_64.tar.gz
+    sudo mv julia-1.8.0 /opt/
+    sudo ln -s /opt/julia-1.8.0/bin/julia /usr/local/bin/julia
+    echo "Julia 1.8.0 has been installed"
 else
     echo "Julia is already installed"
 fi
@@ -45,6 +45,33 @@ cd SeaPearl.jl
 # Activate the project and add the packages
 julia --eval 'using Pkg; Pkg.activate("."); Pkg.instantiate(); Pkg.precompile()'
 ```
+
+Julia 1.9
+```
+#!/bin/bash
+git clone https://github.com/corail-research/SeaPearl.jl.git
+
+# Check if Julia is already installed
+module load julia
+if ! command -v julia &> /dev/null
+then
+    echo "Julia could not be found. Installing..."
+    wget https://julialang-s3.julialang.org/bin/linux/x64/1.9/julia-1.9.0-linux-x86_64.tar.gz
+    tar -xvzf julia-1.9.0-linux-x86_64.tar.gz
+    sudo mv julia-1.9.0 /opt/
+    sudo ln -s /opt/julia-1.9.0/bin/julia /usr/local/bin/julia
+    echo "Julia 1.9.0 has been installed"
+else
+    echo "Julia is already installed"
+fi
+
+cd SeaPearl.jl
+
+# Activate the project and add the packages
+julia --eval 'using Pkg; Pkg.activate("."); Pkg.instantiate(); Pkg.precompile()'
+
+```
+
 4. At this point, the setup should be complete. You can now evaluate the solver on the instances. You should be able to iterate over the XCSP3 instances using this bash script:
 ```
 #!/bin/bash
