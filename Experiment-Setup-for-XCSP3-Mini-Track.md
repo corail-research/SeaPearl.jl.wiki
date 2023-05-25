@@ -21,6 +21,7 @@ cd ../../
 
 1. Connect to the host
 2. Git pull SeaPearl and complete the setup with the following bash script:
+
 For Julia 1.8
 ```
 #!/bin/bash
