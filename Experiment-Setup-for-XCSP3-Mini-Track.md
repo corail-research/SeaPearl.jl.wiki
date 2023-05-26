@@ -17,6 +17,20 @@ cd ../MiniCSP
 for lzma_file in *.lzma; do xz --decompress "$lzma_file"; done
 cd ../../
 ```
+
+```
+#!/bin/bash
+
+wget https://www.cril.univ-artois.fr/~lecoutre/compets/checkingInstancesXCSP23.zip
+unzip checkingInstancesXCSP23.zip 
+rm -rf checkingInstancesXCSP23.zip
+rm -rf checkingInstancesXCSP23/2017
+rm -rf checkingInstancesXCSP23/2018
+rm -rf checkingInstancesXCSP23/2022
+rm -rf checkingInstancesXCSP23/all
+rm -rf checkingInstancesXCSP23/README.txt
+```
+
 ## Setting up the env
 
 1. Connect to the host
