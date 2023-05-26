@@ -169,3 +169,11 @@ for strat in "${strategies[@]}"; do
 done
 
 ```
+6. **Copying files from remote** Once your experiments have run, you can use scp to transfer the files generated. To transfer a single file:
+`
+scp username@remote_ip_address:/path/to/remote/file /path/to/local/destination
+`
+Or to transfer an entire directory:
+`
+scp -r username@remote_ip_address:/path/to/remote/directory /path/to/local/destination
+`
