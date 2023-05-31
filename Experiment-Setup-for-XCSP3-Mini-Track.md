@@ -18,19 +18,6 @@ for lzma_file in *.lzma; do xz --decompress "$lzma_file"; done
 cd ../../
 ```
 
-```
-#!/bin/bash
-
-wget https://www.cril.univ-artois.fr/~lecoutre/compets/checkingInstancesXCSP23.zip
-unzip checkingInstancesXCSP23.zip 
-rm -rf checkingInstancesXCSP23.zip
-rm -rf checkingInstancesXCSP23/2017
-rm -rf checkingInstancesXCSP23/2018
-rm -rf checkingInstancesXCSP23/2022
-rm -rf checkingInstancesXCSP23/all
-rm -rf checkingInstancesXCSP23/README.txt
-```
-
 ## Setting up the env
 
 1. Connect to the host
@@ -124,52 +111,7 @@ for xml_file in $xml_files; do
 done
 
 ```
-5. If you want to iterate over different search strategies and iterate over the XCSP3 instances from 2022 and 2023, you can use this bash script:
-```
-#!/bin/bash
-
-# Directory containing the XML files
-directory22="../instancesXCSP22"
-directory23="../checkingInstancesXCSP23"
-
-# Find all XML files recursively in the directory
-xml_files22=$(find "$directory22" -type f -name "*.xml")
-xml_files23=$(find "$directory23" -type f -name "*.xml")
-xml_files=("${xml_files22[@]}" "${xml_files23[@]}")
-# Keep track of the count per prefix
-declare -A prefix_count
-
-strategies=('dfs' 'dfwbs' 'ilds_d2' 'ilds_d5' 'ilds_d10' 'ilds_d20')
-
-# Iterate over each strategies
-for strat in "${strategies[@]}"; do
-        # Iterate over each XML file
-        for xml_file in $xml_files; do
-            # Extract the prefix from the file name
-            prefix=$(basename "$xml_file" | awk -F "-" '{print $1}')
-
-            # Check if the prefix count exceeds three
-            if [[ ${prefix_count[$prefix]} -lt 3 ]]; then
-                # Process the XML file (replace with your desired command)
-                echo "Processing $xml_file"
-
-
-                # Run the Julia file and handle any errors
-                julia --project src/argparse_setting.jl -b "$xml_file" -t 900 --strat "$strat" |& tee -a test_instances2223_t900_all_strats.txt
-                exit_code=$?
-
-                if [ $exit_code -ne 0 ]; then
-                    echo "Julia script encountered an error for $xml_file (Exit code: $exit_code)"
-                fi
-
-                # Increment the prefix count
-                prefix_count[$prefix]=$(( ${prefix_count[$prefix]} + 1 ))
-            fi
-        done
-done
-
-```
-6. **Copying files from remote** Once your experiments have run, you can use scp to transfer the files generated. To transfer a single file:
+5. **Copying files from remote** Once your experiments have run, you can use scp to transfer the files generated. To transfer a single file:
 `
 scp username@remote_ip_address:/path/to/remote/file /path/to/local/destination
 `
