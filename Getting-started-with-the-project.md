@@ -17,3 +17,18 @@ While it's good to understand the theory, the best way to learn is always by doi
 > `pkg> dev "[path to SeaPearl.jl root]"`
 
 4. Then you can run the [examples provided in SeaPearlZoo](https://github.com/corail-research/SeaPearlZoo.jl/tree/master/src) and put breakpoints to step through the code and understand how it works. Note that it will be very hard to understand how the solver works if you have no prior knowledge of constraint programming.
+
+5. You can also run the examples provided for the XCSP competition. First you will need to download the instances, secondly, you can create and set a JSON file with all the parameters needed as in this example:
+```
+{
+    "bench_name": "instance_example.xml",
+    "strat": "example_search_strategy",
+    "csv_path": "csv_file_to_save_results.csv",
+    "random_seed": 12345,
+    "time_limit": 60,
+    "memory_limit": 8192,
+    "nb_core": 4
+  }
+```
+And then you can launch the run by typing the following command
+> julia src/argparse_setting.jl -j "path/to/parameters/json/file.json"
